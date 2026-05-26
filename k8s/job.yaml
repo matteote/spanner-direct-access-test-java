@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: spanner-direct-access-test
+  labels:
+    app: spanner-direct-access-test
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: spanner-direct-access-test
+    spec:
+      serviceAccountName: core-banking-ksa
+      restartPolicy: Never
+      containers:
+      - name: spanner-test
+        image: IMAGE_PLACEHOLDER
+        env:
+        - name: GOOGLE_SPANNER_ENABLE_DIRECT_ACCESS
+          value: "true"
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"

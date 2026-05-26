@@ -1,0 +1,6 @@
+gcp:
+  project_id: "myproject"
+
+spanner:
+  instance_id: "myinstance"
+  database_id: "mydb"
